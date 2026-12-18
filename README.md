@@ -8,12 +8,12 @@ Assistant an — als Eltern-Übersicht über die phase6-Familiengruppe.
 - Config Flow: nur E-Mail + Passwort des phase6-Eltern-Accounts (Credentials liegen verschlüsselt
   im HA-Config-Entry). **Kein Mitgliedsname nötig** — alle Mitglieder werden automatisch erkannt.
 - Mitglieder werden über die stabile `userId` identifiziert (nie über den Anzeigenamen), auch
-  wenn sich dieser ändert (z. B. `Haag Matteo` → `Matteo`). Bestehende Einträge mit festem Namen
+  wenn sich dieser ändert (z. B. `Muster Max` → `Max`). Bestehende Einträge mit festem Namen
   werden beim Start einmalig auf `member_id` migriert.
 - Poll alle 10 min: `GET /server.integration/familySubjectsData` +
   `GET /server.integration/userPoints?userId=<id>` (browserfrei, reines aiohttp — Login-Kette
   über Keycloak/session.phase-6.de, siehe `phase6_api.py`).
-- **Pro Mitglied eine Entity pro Metrik** (Slug aus dem Anzeigenamen, z. B. `matteo`):
+- **Pro Mitglied eine Entity pro Metrik** (Slug aus dem Anzeigenamen, z. B. `max`):
   - `sensor.phase6_<slug>_vokabeln_heute` — LEARNED_TODAY (Attribute: due_today, points,
     card_counts, subjects)
   - `sensor.phase6_<slug>_heute_zu_lernen` — SHOULD_PRACTICE_TODAY (heute fällig)

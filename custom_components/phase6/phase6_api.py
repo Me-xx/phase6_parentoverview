@@ -131,7 +131,7 @@ def normalize_name(name: str | None) -> str:
 
 def match_member(members: list[dict], name: str) -> dict | None:
     """Robustes Namens-Matching (nur Migration): exakt -> case-insensitive -> normalisiert
-    -> Substring in beide Richtungen (z. B. alt 'Haag Matteo' vs. neu 'Matteo')."""
+    -> Substring in beide Richtungen (z. B. alt 'Muster Max' vs. neu 'Max')."""
     if not name:
         return None
     for m in members:
@@ -154,7 +154,7 @@ def match_member(members: list[dict], name: str) -> dict | None:
 def member_slug(name: str | None) -> str:
     """Anzeigename -> Entity-Slug: klein, Umlaute/Sonderzeichen normalisiert.
 
-    'Haag Matteo' -> 'haag_matteo', 'Atréju Ha ag' -> 'atreju_ha_ag'
+    'Muster Max' -> 'muster_max', 'müstèr_mäx' -> 'muster_max'
     """
     n = unicodedata.normalize("NFKD", name or "")
     n = n.encode("ascii", "ignore").decode("ascii")
