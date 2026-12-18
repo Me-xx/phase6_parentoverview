@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "phase6-Zugang",
+        "description": "Eltern-Account von lernen.phase-6.de (Keycloak-Login). Zugangsdaten werden im HA-Config-Entry gespeichert. Alle Mitglieder des phase6-Kontos werden automatisch erkannt — es ist kein Mitglied mehr auszuwählen.",
+        "data": {
+          "email": "E-Mail",
+          "password": "Passwort"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login fehlgeschlagen — E-Mail/Passwort prüfen (evtl. geändert)",
+      "unknown": "Unbekannter Fehler"
+    },
+    "abort": {
+      "already_configured": "Dieser phase6-Account ist bereits eingerichtet"
+    }
+  }
+}

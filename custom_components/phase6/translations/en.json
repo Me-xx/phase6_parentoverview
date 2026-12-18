@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "phase6 account",
+        "description": "Parent account of lernen.phase-6.de (Keycloak login). Credentials are stored in the HA config entry. All members of the phase6 account are detected automatically — no member selection needed anymore.",
+        "data": {
+          "email": "Email",
+          "password": "Password"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Login failed — check email/password (may have changed)",
+      "unknown": "Unknown error"
+    },
+    "abort": {
+      "already_configured": "This phase6 account is already configured"
+    }
+  }
+}
